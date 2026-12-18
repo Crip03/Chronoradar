@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoRadar — Nouveautés Horlogères</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#b48a4e',
+                            goldLight: '#d4b483',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.65); }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card {
+            animation: fadeInUp 0.28s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-zinc-950 dark:text-stone-100 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-gold/20 selection:text-brand-gold">
+
+    <!-- 1. BANDEAU DE TRANSPARENCE IA -->
+    <div class="bg-stone-900 dark:bg-zinc-900 text-stone-100 border-b border-stone-800 dark:border-zinc-800 px-4 py-2 text-center">
+        <p class="text-[11px] sm:text-xs font-medium tracking-wide inline-flex items-center justify-center gap-2 flex-wrap">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
+            Site intégralement créé par IA • Nouveautés recherchées et ajoutées chaque semaine par IA
+        </p>
+    </div>
+
+    <!-- 2. EN-TÊTE ÉPURÉ -->
+    <header class="sticky top-0 z-40 bg-stone-50/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-stone-200/80 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Titre -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('all')">
+                    <div class="w-9 h-9 rounded-full border border-stone-900 dark:border-stone-200 flex items-center justify-center shrink-0">
+                        <i data-lucide="watch" class="w-5 h-5 text-brand-gold"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight leading-none">ChronoRadar</h1>
+                        <p class="text-[11px] uppercase tracking-widest text-stone-500 dark:text-zinc-400 mt-0.5">Veille horlogère • Édition du mercredi</p>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="openModalBtn" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-stone-900 text-white hover:bg-stone-800 dark:bg-stone-100 dark:text-zinc-900 dark:hover:bg-white transition-all shadow-sm">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">+ Importer / Ajouter</span>
+                        <span class="sm:hidden">Ajouter</span>
+                    </button>
+
+                    <button id="themeToggle" aria-label="Basculer entre le mode clair et sombre" class="p-2.5 rounded-full border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-stone-600 dark:text-stone-300 hover:border-brand-gold dark:hover:border-brand-gold transition-colors">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- HERO MINIMALISTE -->
+        <section class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-xs font-medium mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+                    Base vierge prête pour vos imports du mercredi
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">
+                    Toutes les nouveautés montres, <span class="italic font-normal text-stone-600 dark:text-zinc-400">classées chaque semaine.</span>
+                </h2>
+                <p class="text-sm sm:text-base text-stone-600 dark:text-zinc-400 mt-2 max-w-2xl">
+                    Tout le monde peut ajouter des montres via JSON ou le formulaire manuel. La suppression d'une montre est protégée par un code PIN à 4 chiffres.
+                </p>
+            </div>
+            <!-- Compteurs rapides -->
+            <div class="flex items-center gap-6 shrink-0">
+                <div>
+                    <p class="text-2xl font-serif font-semibold" id="statTotal">0</p>
+                    <p class="text-xs text-stone-500 dark:text-zinc-400 uppercase tracking-wider">Archivées</p>
+                </div>
+                <div class="w-px h-8 bg-stone-200 dark:bg-zinc-800"></div>
+                <div>
+                    <p class="text-2xl font-serif font-semibold text-brand-gold" id="statCurrentWeek">0</p>
+                    <p class="text-xs text-stone-500 dark:text-zinc-400 uppercase tracking-wider" id="statWeekLabel">2026-W51</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NAVIGATION PAR PÉRIODE -->
+        <section class="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="inline-flex p-1 rounded-xl bg-stone-200/70 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 w-full sm:w-auto overflow-x-auto">
+                <button onclick="switchTab('week')" id="tab-week" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap">
+                    Semaine en cours
+                </button>
+                <button onclick="switchTab('month')" id="tab-month" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap">
+                    Mois en cours
+                </button>
+                <button onclick="switchTab('all')" id="tab-all" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap">
+                    Archives / Tout
+                </button>
+            </div>
+
+            <!-- Sélecteur d'archive -->
+            <div id="periodSelectorWrapper" class="relative w-full sm:w-64 hidden">
+                <select id="periodSelector" onchange="renderWatches()" class="w-full appearance-none bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 pr-10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all cursor-pointer">
+                    <!-- Options générées en JS -->
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+            </div>
+        </section>
+
+        <!-- 4. FILTRES COMPLETS (6 FILTRES) -->
+        <section class="mb-8 bg-white dark:bg-zinc-900/70 border border-stone-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <!-- 1. Recherche texte -->
+                <div class="md:col-span-6 relative">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                    <input type="text" id="searchInput" oninput="renderWatches()" placeholder="Rechercher une marque, un modèle, un résumé..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all">
+                </div>
+
+                <!-- 2. Gamme de prix -->
+                <div class="md:col-span-3 relative">
+                    <select id="priceFilter" onchange="renderWatches()" class="w-full appearance-none bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 pr-9 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all cursor-pointer">
+                        <option value="all">Tous les prix</option>
+                        <option value="under300">&lt; 300 €</option>
+                        <option value="300to1000">300–1 000 €</option>
+                        <option value="1000to5000">1 000–5 000 €</option>
+                        <option value="over5000">&gt; 5 000 €</option>
+                    </select>
+                    <i data-lucide="euro" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+                </div>
+
+                <!-- 3. Type de marque -->
+                <div class="md:col-span-3 relative">
+                    <select id="typeFilter" onchange="renderWatches()" class="w-full appearance-none bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 pr-9 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all cursor-pointer">
+                        <option value="all">Tous les types de marque</option>
+                        <option value="Grande Maison">Grande Maison</option>
+                        <option value="Micromarque">Micromarque</option>
+                        <option value="Indépendant">Indépendant</option>
+                        <option value="AliExpress / Hommage">AliExpress / Hommage</option>
+                    </select>
+                    <i data-lucide="tag" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-1">
+                <!-- 4. Type de mouvement -->
+                <div class="lg:col-span-3 relative">
+                    <select id="movementTypeFilter" onchange="renderWatches()" class="w-full appearance-none bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 pr-9 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all cursor-pointer">
+                        <option value="all">Tous les mouvements</option>
+                        <option value="Automatique">Automatique</option>
+                        <option value="Mécanique manuel">Mécanique manuel</option>
+                        <option value="Quartz / Meca-quartz">Quartz / Meca-quartz</option>
+                        <option value="Solaire">Solaire</option>
+                    </select>
+                    <i data-lucide="cog" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+                </div>
+
+                <!-- 5. Style / complication -->
+                <div class="lg:col-span-3 relative">
+                    <select id="styleFilter" onchange="renderWatches()" class="w-full appearance-none bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 pr-9 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all cursor-pointer">
+                        <option value="all">Tous les styles</option>
+                        <option value="Plongeuse">Plongeuse</option>
+                        <option value="Chronographe">Chronographe</option>
+                        <option value="GMT">GMT</option>
+                        <option value="Habillée">Habillée</option>
+                        <option value="Terrain / Pilot">Terrain / Pilot</option>
+                    </select>
+                    <i data-lucide="compass" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+                </div>
+
+                <!-- 6. Diamètre -->
+                <div class="lg:col-span-3 relative">
+                    <select id="diameterFilter" onchange="renderWatches()" class="w-full appearance-none bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 pr-9 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold transition-all cursor-pointer">
+                        <option value="all">Tous les diamètres</option>
+                        <option value="small">≤ 37 mm</option>
+                        <option value="medium">38–40 mm</option>
+                        <option value="large">41+ mm</option>
+                    </select>
+                    <i data-lucide="ruler" class="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"></i>
+                </div>
+
+                <!-- Bouton Réinitialiser les filtres -->
+                <div class="lg:col-span-3 flex items-center">
+                    <button onclick="resetFilters()" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-zinc-800 hover:bg-stone-100 dark:hover:bg-zinc-800 text-stone-700 dark:text-zinc-300 text-sm font-medium transition-colors inline-flex items-center justify-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Réinitialiser les filtres
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GRILLE DE CARTES -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <p id="resultsCount" class="text-sm text-stone-500 dark:text-zinc-400 font-medium"></p>
+                <select id="sortSelect" onchange="renderWatches()" class="bg-transparent text-xs sm:text-sm font-medium text-stone-600 dark:text-zinc-400 focus:outline-none cursor-pointer">
+                    <option value="date-desc">Trier : Plus récentes</option>
+                    <option value="price-asc">Trier : Prix croissant</option>
+                    <option value="price-desc">Trier : Prix décroissant</option>
+                </select>
+            </div>
+
+            <div id="watchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cartes générées dynamiquement en JS -->
+            </div>
+
+            <!-- État vide -->
+            <div id="emptyState" class="hidden text-center py-20 px-6 border border-dashed border-stone-300 dark:border-zinc-800 rounded-2xl bg-white/50 dark:bg-zinc-900/30">
+                <div class="w-12 h-12 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="watch" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-medium mb-2" id="emptyStateTitle">Aucune montre enregistrée pour le moment</h3>
+                <p class="text-sm text-stone-500 dark:text-zinc-400 mb-6 max-w-md mx-auto" id="emptyStateDesc">
+                    Votre base ChronoRadar est vierge. Cliquez sur <strong>« + Importer / Ajouter »</strong> pour coller le tableau JSON de votre veille du mercredi ou ajouter une montre manuellement.
+                </p>
+                <div class="flex items-center justify-center gap-3 flex-wrap">
+                    <button onclick="openModal('json')" class="px-5 py-2.5 rounded-full text-sm font-medium bg-stone-900 text-white hover:bg-stone-800 dark:bg-brand-gold dark:text-white transition-colors inline-flex items-center gap-2">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Importer un JSON
+                    </button>
+                    <button onclick="openModal('manual')" class="px-5 py-2.5 rounded-full text-sm font-medium border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors inline-flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Ajout manuel
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-200 dark:border-zinc-800/80 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-zinc-400">
+            <p>© 2026 <strong class="text-stone-800 dark:text-stone-200 font-serif">ChronoRadar</strong> — Sauvegarde locale automatique dans votre navigateur.</p>
+            <div class="flex items-center gap-4">
+                <button onclick="exportData()" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Exporter JSON
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. MODALE : + IMPORTER / AJOUTER (ouverte à tous) -->
+    <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-semibold">Importer / Ajouter des montres</h3>
+                    <p class="text-xs text-stone-500 dark:text-zinc-400">Ouvert à tous — les ajouts sont enregistrés dans votre navigateur (localStorage).</p>
+                </div>
+                <button id="closeModalBtn" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-zinc-800 text-stone-500 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Onglets de la modale -->
+            <div class="px-6 pt-4 border-b border-stone-200 dark:border-zinc-800 flex gap-6 text-sm font-medium">
+                <button onclick="switchModalTab('json')" id="mtab-json" class="pb-3 border-b-2 border-brand-gold text-stone-900 dark:text-stone-100 transition-colors">
+                    Import JSON (rapide)
+                </button>
+                <button onclick="switchModalTab('manual')" id="mtab-manual" class="pb-3 border-b-2 border-transparent text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-stone-200 transition-colors">
+                    Ajout manuel
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1">
+                <!-- Onglet A : Import JSON (rapide) -->
+                <div id="modal-panel-json" class="space-y-4">
+                    <div class="bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 rounded-xl p-4 text-xs sm:text-sm text-stone-600 dark:text-zinc-300 space-y-2">
+                        <p class="font-semibold text-stone-900 dark:text-stone-100">Comment importer vos nouveautés en 3 étapes :</p>
+                        <ol class="list-decimal list-inside space-y-1">
+                            <li>Lancez votre requête hebdomadaire pour obtenir le tableau JSON des montres vérifiées.</li>
+                            <li>Copiez le JSON (ou testez le format avec le bouton <strong>« Copier un exemple »</strong> ci-dessous).</li>
+                            <li>Collez-le dans la zone et cliquez sur <strong>« Importer »</strong>.</li>
+                        </ol>
+                        <div class="pt-1">
+                            <button type="button" onclick="copyJsonExample()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-700 hover:border-brand-gold hover:text-brand-gold transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier un exemple
+                            </button>
+                        </div>
+                    </div>
+
+                    <textarea id="jsonInput" rows="10" placeholder='Collez votre tableau JSON ici : [ { "brand": "...", "model": "...", "url": "https://..." } ]' class="w-full font-mono text-xs p-4 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-gold/40 focus:border-brand-gold"></textarea>
+                    <div id="jsonStatus" class="text-xs font-medium hidden"></div>
+
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors">Annuler</button>
+                        <button type="button" onclick="importJsonWatches()" class="px-5 py-2 rounded-xl text-sm font-medium bg-stone-900 text-white hover:bg-stone-800 dark:bg-brand-gold dark:text-white dark:hover:bg-brand-gold/90 transition-colors inline-flex items-center gap-2">
+                            <i data-lucide="upload" class="w-4 h-4"></i> Importer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Onglet B : Ajout manuel -->
+                <form id="modal-panel-manual" class="hidden space-y-4" onsubmit="addManualWatch(event)">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Marque *</label>
+                            <input type="text" id="mBrand" required placeholder="Ex: Baltic, Seiko, San Martin..." class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Modèle *</label>
+                            <input type="text" id="mModel" required placeholder="Nom exact du modèle" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Prix (€) *</label>
+                            <input type="number" id="mPrice" required min="0" placeholder="Ex: 790" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Type de marque *</label>
+                            <select id="mType" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                                <option value="Grande Maison">Grande Maison</option>
+                                <option value="Micromarque">Micromarque</option>
+                                <option value="Indépendant">Indépendant</option>
+                                <option value="AliExpress / Hommage">AliExpress / Hommage</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Style / Complication *</label>
+                            <select id="mStyle" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                                <option value="Plongeuse">Plongeuse</option>
+                                <option value="Chronographe">Chronographe</option>
+                                <option value="GMT">GMT</option>
+                                <option value="Habillée">Habillée</option>
+                                <option value="Terrain / Pilot">Terrain / Pilot</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Type de mouvement *</label>
+                            <select id="mMovementType" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                                <option value="Automatique">Automatique</option>
+                                <option value="Mécanique manuel">Mécanique manuel</option>
+                                <option value="Quartz / Meca-quartz">Quartz / Meca-quartz</option>
+                                <option value="Solaire">Solaire</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Diamètre</label>
+                            <input type="text" id="mDiameter" placeholder="39 mm" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Épaisseur</label>
+                            <input type="text" id="mThickness" placeholder="11.5 mm" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Calibre / Mvt</label>
+                            <input type="text" id="mMovement" placeholder="Miyota 9039" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Étanchéité</label>
+                            <input type="text" id="mWater" placeholder="100 m" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Semaine</label>
+                            <input type="text" id="mWeek" value="2026-W51" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Mois</label>
+                            <input type="text" id="mMonth" value="2026-12" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Date</label>
+                            <input type="date" id="mDate" value="2026-12-18" class="w-full px-3 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">URL exacte du modèle *</label>
+                        <input type="url" id="mUrl" required placeholder="https://www.marque.com/modele-exact" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">URL de l'image (optionnel)</label>
+                        <input type="url" id="mImage" placeholder="https://...jpg (laisser vide pour le bandeau typographique)" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1">Résumé (2 phrases max)</label>
+                        <textarea id="mSummary" rows="2" placeholder="Cadran, boîtier, particularité..." class="w-full px-3.5 py-2 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-brand-gold"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-3">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors">Annuler</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-medium bg-stone-900 text-white hover:bg-stone-800 dark:bg-brand-gold dark:text-white transition-colors">Ajouter la montre</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. MODALE DE SUPPRESSION PROTÉGÉE PAR CODE PIN (9731) -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-lg font-semibold leading-tight">Suppression protégée</h3>
+                    <p class="text-xs text-stone-500 dark:text-zinc-400" id="deleteWatchLabel">Entrez le code à 4 chiffres</p>
+                </div>
+            </div>
+
+            <form onsubmit="confirmDeleteWithPin(event)" class="space-y-4">
+                <div>
+                    <label for="deletePinInput" class="block text-xs font-medium text-stone-600 dark:text-zinc-400 mb-1.5">Code de suppression (4 chiffres)</label>
+                    <input type="password" id="deletePinInput" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="••••" autocomplete="off"
+                        class="w-full text-center tracking-[0.5em] text-xl font-mono px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500">
+                    <p id="deletePinError" class="text-xs text-red-600 dark:text-red-400 font-medium mt-2 hidden"></p>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-1">
+                    <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-sm font-medium border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors">
+                        Annuler
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-sm font-medium bg-red-600 text-white hover:bg-red-700 transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> Supprimer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-stone-900 text-white dark:bg-stone-100 dark:text-zinc-900 text-sm font-medium shadow-xl">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMessage">Action effectuée</span>
+    </div>
+
+    <script>
+        // CONSTANTES
+        const STORAGE_KEY = 'chronoradar_watches_clean_v1';
+        const THEME_KEY = 'chronoradar_theme';
+        const DELETE_PIN = '9731';
+        const CURRENT_WEEK = '2026-W51';
+        const CURRENT_MONTH = '2026-12';
+
+        // Exemple JSON pour aider l'utilisateur
+        const EXAMPLE_JSON = `[
+  {
+    "brand": "Marque Exemple",
+    "model": "Modèle Exemple 38",
+    "price": 650,
+    "type": "Micromarque",
+    "style": "Plongeuse",
+    "movementType": "Automatique",
+    "week": "2026-W51",
+    "month": "2026-12",
+    "dateAdded": "2026-12-18",
+    "diameter": "38 mm",
+    "thickness": "11.5 mm",
+    "movement": "Miyota 9039",
+    "waterResistance": "200 m",
+    "summary": "Courte description de 1 à 2 phrases en français.",
+    "url": "https://www.site-de-la-marque.com/page-exacte-du-modele",
+    "image": "",
+    "isNew": true
+  }
+]`;
+
+        // Base de données initiale VIDE (0 montre pré-remplie)
+        let watches = [];
+        let currentTab = 'all'; // 'week' | 'month' | 'all'
+        let pendingDeleteId = null;
+
+        // --- INITIALISATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadWatches();
+            updateStats();
+            switchTab('all');
+            lucide.createIcons();
+
+            document.getElementById('openModalBtn').addEventListener('click', () => openModal('json'));
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('importModal').addEventListener('click', (e) => {
+                if (e.target.id === 'importModal') closeModal();
+            });
+            document.getElementById('deleteModal').addEventListener('click', (e) => {
+                if (e.target.id === 'deleteModal') closeDeleteModal();
+            });
+        });
+
+        // --- THÈME CLAIR / SOMBRE PERSISTANT ---
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            });
+        }
+
+        // --- CHARGEMENT / SAUVEGARDE LOCALSTORAGE ---
+        function loadWatches() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                watches = saved ? JSON.parse(saved) : [];
+                if (!Array.isArray(watches)) watches = [];
+            } catch (e) {
+                watches = [];
+            }
+        }
+
+        function saveWatches() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(watches));
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').textContent = watches.length;
+            const currentWeekCount = watches.filter(w => w.week === CURRENT_WEEK).length;
+            document.getElementById('statCurrentWeek').textContent = currentWeekCount;
+        }
+
+        // --- ONGLETS DE PÉRIODE ---
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white";
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap bg-white dark:bg-zinc-800 text-stone-900 dark:text-white shadow-sm";
+            }
+
+            populatePeriodSelector();
+            renderWatches();
+        }
+
+        function populatePeriodSelector() {
+            const wrapper = document.getElementById('periodSelectorWrapper');
+            const select = document.getElementById('periodSelector');
+            select.innerHTML = '';
+
+            if (currentTab === 'all' || watches.length === 0) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            const field = currentTab === 'week' ? 'week' : 'month';
+            const uniquePeriods = [...new Set(watches.map(w => w[field]))].filter(Boolean);
+            uniquePeriods.sort((a, b) => b.localeCompare(a));
+
+            if (uniquePeriods.length === 0) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            uniquePeriods.forEach(period => {
+                const opt = document.createElement('option');
+                opt.value = period;
+                opt.textContent = currentTab === 'week' ? `Semaine ${period}` : `Mois ${period}`;
+                select.appendChild(opt);
+            });
+
+            const defaultVal = currentTab === 'week' ? CURRENT_WEEK : CURRENT_MONTH;
+            if (uniquePeriods.includes(defaultVal)) {
+                select.value = defaultVal;
+            }
+        }
+
+        // --- PARSING DIAMÈTRE ---
+        function parseDiameter(str) {
+            if (!str) return null;
+            const match = String(str).replace(',', '.').match(/[\d.]+/);
+            return match ? parseFloat(match[0]) : null;
+        }
+
+        // --- RENDU DES CARTES ---
+        function renderWatches() {
+            const grid = document.getElementById('watchesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const emptyTitle = document.getElementById('emptyStateTitle');
+            const emptyDesc = document.getElementById('emptyStateDesc');
+            const countEl = document.getElementById('resultsCount');
+
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const priceFilter = document.getElementById('priceFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            const movementTypeFilter = document.getElementById('movementTypeFilter').value;
+            const styleFilter = document.getElementById('styleFilter').value;
+            const diameterFilter = document.getElementById('diameterFilter').value;
+            const sortVal = document.getElementById('sortSelect').value;
+            const selectedPeriod = document.getElementById('periodSelector').value;
+
+            let filtered = watches.filter(w => {
+                if (currentTab === 'week' && selectedPeriod && w.week !== selectedPeriod) return false;
+                if (currentTab === 'week' && !selectedPeriod && w.week !== CURRENT_WEEK) return false;
+                if (currentTab === 'month' && selectedPeriod && w.month !== selectedPeriod) return false;
+                if (currentTab === 'month' && !selectedPeriod && w.month !== CURRENT_MONTH) return false;
+
+                if (search) {
+                    const haystack = `${w.brand} ${w.model} ${w.movement || ''} ${w.summary || ''} ${w.style || ''} ${w.type || ''}`.toLowerCase();
+                    if (!haystack.includes(search)) return false;
+                }
+
+                const p = Number(w.price) || 0;
+                if (priceFilter === 'under300' && p >= 300) return false;
+                if (priceFilter === '300to1000' && (p < 300 || p > 1000)) return false;
+                if (priceFilter === '1000to5000' && (p < 1000 || p > 5000)) return false;
+                if (priceFilter === 'over5000' && p <= 5000) return false;
+
+                if (typeFilter !== 'all' && w.type !== typeFilter) return false;
+                if (movementTypeFilter !== 'all' && w.movementType !== movementTypeFilter) return false;
+                if (styleFilter !== 'all' && w.style !== styleFilter) return false;
+
+                if (diameterFilter !== 'all') {
+                    const d = parseDiameter(w.diameter);
+                    if (d === null) return false;
+                    if (diameterFilter === 'small' && d > 37) return false;
+                    if (diameterFilter === 'medium' && (d < 37.1 || d > 40.9)) return false;
+                    if (diameterFilter === 'large' && d < 41) return false;
+                }
+
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortVal === 'price-asc') return (Number(a.price) || 0) - (Number(b.price) || 0);
+                if (sortVal === 'price-desc') return (Number(b.price) || 0) - (Number(a.price) || 0);
+                return new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0);
+            });
+
+            countEl.textContent = `${filtered.length} montre${filtered.length > 1 ? 's' : ''} affichée${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                if (watches.length === 0) {
+                    emptyTitle.textContent = 'Aucune montre enregistrée pour le moment';
+                    emptyDesc.innerHTML = 'Votre base ChronoRadar est vierge. Cliquez sur <strong>« + Importer / Ajouter »</strong> pour coller le tableau JSON de votre veille du mercredi ou ajouter une montre manuellement.';
+                } else {
+                    emptyTitle.textContent = 'Aucune montre ne correspond à vos filtres';
+                    emptyDesc.innerHTML = 'Essayez de modifier vos filtres ou de basculer vers l\'onglet <strong>« Archives / Tout »</strong>.';
+                }
+                lucide.createIcons();
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map((w, idx) => {
+                const badgeColor = getTypeBadgeStyle(w.type);
+                const formattedPrice = Number(w.price).toLocaleString('fr-FR');
+                const hasImage = w.image && w.image.trim().startsWith('http');
+
+                const topVisual = hasImage
+                    ? `<img src="${escapeHtml(w.image.trim())}" alt="${escapeHtml(w.brand)} ${escapeHtml(w.model)}" loading="lazy"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                       <div class="hidden w-full h-full bg-gradient-to-br from-stone-800 via-stone-900 to-zinc-950 flex flex-col items-center justify-center p-6 text-center">
+                           <span class="text-[11px] uppercase tracking-[0.25em] text-brand-goldLight font-medium mb-1.5">${escapeHtml(w.brand)}</span>
+                           <span class="font-serif text-lg sm:text-xl font-medium text-white leading-snug line-clamp-2">${escapeHtml(w.model)}</span>
+                       </div>`
+                    : `<div class="w-full h-full bg-gradient-to-br from-stone-800 via-stone-900 to-zinc-950 flex flex-col items-center justify-center p-6 text-center group-hover:from-stone-700 group-hover:to-zinc-900 transition-colors duration-300">
+                           <span class="text-[11px] uppercase tracking-[0.25em] text-brand-goldLight font-medium mb-1.5">${escapeHtml(w.brand)}</span>
+                           <span class="font-serif text-lg sm:text-xl font-medium text-white leading-snug line-clamp-2">${escapeHtml(w.model)}</span>
+                       </div>`;
+
+                return `
+                <article class="animate-card group bg-white dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-brand-gold/50 dark:hover:border-brand-gold/50 hover:shadow-lg transition-all duration-300" style="animation-delay: ${Math.min(idx * 25, 220)}ms">
+                    <div class="relative aspect-[16/10] bg-stone-900 overflow-hidden">
+                        ${topVisual}
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium backdrop-blur-md ${badgeColor}">${escapeHtml(w.type || 'Montre')}</span>
+                            ${w.isNew ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-gold text-white shadow-sm">Nouveau</span>` : ''}
+                        </div>
+                        <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-black/65 text-white backdrop-blur-sm">
+                            ${escapeHtml(w.week || '')}${w.dateAdded ? ` • ${escapeHtml(w.dateAdded)}` : ''}
+                        </div>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-brand-gold">${escapeHtml(w.brand)}</span>
+                            <span class="font-serif text-lg font-semibold text-stone-900 dark:text-white whitespace-nowrap">${formattedPrice} €</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-medium leading-snug text-stone-900 dark:text-stone-100 mb-2">${escapeHtml(w.model)}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-400 leading-relaxed mb-4 line-clamp-2">${escapeHtml(w.summary || 'Nouveauté horlogère ajoutée à la veille.')}</p>
+
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            ${w.style ? `<span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-zinc-800 text-[11px] font-medium text-stone-600 dark:text-zinc-300">${escapeHtml(w.style)}</span>` : ''}
+                            ${w.movementType ? `<span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-zinc-800 text-[11px] font-medium text-stone-600 dark:text-zinc-300">${escapeHtml(w.movementType)}</span>` : ''}
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-3 py-3 border-y border-stone-100 dark:border-zinc-800/80 text-xs text-stone-600 dark:text-zinc-400 mb-4">
+                            <div class="flex items-center gap-1.5"><i data-lucide="ruler" class="w-3.5 h-3.5 text-stone-400"></i> ${escapeHtml(w.diameter || 'N/C')} ${w.thickness ? `× ${escapeHtml(w.thickness)}` : ''}</div>
+                            <div class="flex items-center gap-1.5"><i data-lucide="droplets" class="w-3.5 h-3.5 text-stone-400"></i> ${escapeHtml(w.waterResistance || 'N/C')}</div>
+                            <div class="col-span-2 flex items-center gap-1.5 truncate"><i data-lucide="cog" class="w-3.5 h-3.5 text-stone-400 shrink-0"></i> <span class="truncate">${escapeHtml(w.movement || 'Non précisé')}</span></div>
+                        </div>
+
+                        <div class="mt-auto flex items-center gap-2">
+                            <a href="${escapeHtml(w.url || '#')}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium bg-stone-100 text-stone-900 hover:bg-stone-900 hover:text-white dark:bg-zinc-800 dark:text-stone-100 dark:hover:bg-brand-gold dark:hover:text-white transition-colors">
+                                Voir la montre <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <button type="button" onclick="openDeleteModal('${escapeHtml(w.id)}', '${escapeHtml(w.brand)} ${escapeHtml(w.model)}')" title="Supprimer (code requis)" class="px-3 py-2.5 rounded-xl text-xs font-medium border border-stone-200 dark:border-zinc-700 text-stone-500 dark:text-zinc-400 hover:border-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors inline-flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Supprimer</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getTypeBadgeStyle(type) {
+            switch (type) {
+                case 'Grande Maison': return 'bg-stone-900/85 text-amber-200 border border-amber-200/20';
+                case 'Micromarque': return 'bg-emerald-900/85 text-emerald-100 border border-emerald-200/20';
+                case 'Indépendant': return 'bg-indigo-900/85 text-indigo-100 border border-indigo-200/20';
+                case 'AliExpress / Hommage': return 'bg-amber-800/85 text-amber-50 border border-amber-200/20';
+                default: return 'bg-stone-800/85 text-white';
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('priceFilter').value = 'all';
+            document.getElementById('typeFilter').value = 'all';
+            document.getElementById('movementTypeFilter').value = 'all';
+            document.getElementById('styleFilter').value = 'all';
+            document.getElementById('diameterFilter').value = 'all';
+            document.getElementById('sortSelect').value = 'date-desc';
+            renderWatches();
+        }
+
+        // --- SUPPRESSION PROTÉGÉE PAR CODE PIN (9731) ---
+        function openDeleteModal(id, label) {
+            pendingDeleteId = id;
+            document.getElementById('deleteWatchLabel').textContent = `Supprimer « ${label} »`;
+            document.getElementById('deletePinInput').value = '';
+            const err = document.getElementById('deletePinError');
+            err.classList.add('hidden');
+            err.textContent = '';
+
+            const modal = document.getElementById('deleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => document.getElementById('deletePinInput').focus(), 50);
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('deleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmDeleteWithPin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('deletePinInput').value.trim();
+            const err = document.getElementById('deletePinError');
+
+            if (pin !== DELETE_PIN) {
+                err.textContent = 'Code incorrect. La montre n\'a pas été supprimée.';
+                err.classList.remove('hidden');
+                document.getElementById('deletePinInput').value = '';
+                document.getElementById('deletePinInput').focus();
+                return;
+            }
+
+            if (pendingDeleteId) {
+                watches = watches.filter(w => w.id !== pendingDeleteId);
+                saveWatches();
+                populatePeriodSelector();
+                renderWatches();
+                showToast('Montre supprimée avec succès.');
+            }
+            closeDeleteModal();
+        }
+
+        // --- MODALE + IMPORTER / AJOUTER ---
+        function openModal(initialTab = 'json') {
+            const modal = document.getElementById('importModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchModalTab(initialTab);
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('importModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchModalTab(tab) {
+            const jsonPanel = document.getElementById('modal-panel-json');
+            const manualPanel = document.getElementById('modal-panel-manual');
+            const jsonBtn = document.getElementById('mtab-json');
+            const manualBtn = document.getElementById('mtab-manual');
+
+            if (tab === 'json') {
+                jsonPanel.classList.remove('hidden');
+                manualPanel.classList.add('hidden');
+                jsonBtn.className = "pb-3 border-b-2 border-brand-gold text-stone-900 dark:text-stone-100 transition-colors";
+                manualBtn.className = "pb-3 border-b-2 border-transparent text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-stone-200 transition-colors";
+            } else {
+                manualPanel.classList.remove('hidden');
+                jsonPanel.classList.add('hidden');
+                manualBtn.className = "pb-3 border-b-2 border-brand-gold text-stone-900 dark:text-stone-100 transition-colors";
+                jsonBtn.className = "pb-3 border-b-2 border-transparent text-stone-500 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-stone-200 transition-colors";
+            }
+        }
+
+        function copyJsonExample() {
+            const temp = document.createElement('textarea');
+            temp.value = EXAMPLE_JSON;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('jsonInput').value = EXAMPLE_JSON;
+                showToast('Exemple JSON copié et inséré dans la zone !');
+            } catch (e) {
+                document.getElementById('jsonInput').value = EXAMPLE_JSON;
+                showToast('Exemple JSON inséré dans la zone !');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function importJsonWatches() {
+            const raw = document.getElementById('jsonInput').value.trim();
+            const status = document.getElementById('jsonStatus');
+            status.classList.remove('hidden', 'text-red-500', 'text-emerald-600');
+
+            if (!raw) {
+                status.textContent = "Veuillez coller un tableau JSON valide.";
+                status.classList.add('text-red-500');
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(raw);
+                const list = Array.isArray(parsed) ? parsed : [parsed];
+                let addedCount = 0;
+
+                list.forEach(item => {
+                    if (item.brand && item.model) {
+                        watches.unshift({
+                            id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                            brand: item.brand,
+                            model: item.model,
+                            price: Number(item.price) || 0,
+                            type: item.type || 'Micromarque',
+                            style: item.style || 'Habillée',
+                            movementType: item.movementType || 'Automatique',
+                            week: item.week || CURRENT_WEEK,
+                            month: item.month || CURRENT_MONTH,
+                            dateAdded: item.dateAdded || new Date().toISOString().split('T')[0],
+                            diameter: item.diameter || 'N/C',
+                            thickness: item.thickness || '',
+                            movement: item.movement || 'Non précisé',
+                            waterResistance: item.waterResistance || 'N/C',
+                            summary: item.summary || '',
+                            url: item.url || '#',
+                            image: item.image || '',
+                            isNew: item.isNew !== undefined ? item.isNew : true
+                        });
+                        addedCount++;
+                    }
+                });
+
+                if (addedCount === 0) {
+                    status.textContent = "Aucune montre valide trouvée (champs \"brand\" et \"model\" requis).";
+                    status.classList.add('text-red-500');
+                    return;
+                }
+
+                saveWatches();
+                populatePeriodSelector();
+                renderWatches();
+                document.getElementById('jsonInput').value = '';
+                status.textContent = `${addedCount} montre(s) ajoutée(s) avec succès !`;
+                status.classList.add('text-emerald-600');
+                showToast(`${addedCount} montre(s) importée(s) !`);
+                setTimeout(() => closeModal(), 600);
+            } catch (err) {
+                status.textContent = "Erreur de syntaxe JSON. Vérifiez les crochets [ ], guillemets \" \" et virgules.";
+                status.classList.add('text-red-500');
+            }
+        }
+
+        function addManualWatch(e) {
+            e.preventDefault();
+            const newWatch = {
+                id: 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                brand: document.getElementById('mBrand').value.trim(),
+                model: document.getElementById('mModel').value.trim(),
+                price: Number(document.getElementById('mPrice').value) || 0,
+                type: document.getElementById('mType').value,
+                style: document.getElementById('mStyle').value,
+                movementType: document.getElementById('mMovementType').value,
+                week: document.getElementById('mWeek').value.trim() || CURRENT_WEEK,
+                month: document.getElementById('mMonth').value.trim() || CURRENT_MONTH,
+                dateAdded: document.getElementById('mDate').value || new Date().toISOString().split('T')[0],
+                diameter: document.getElementById('mDiameter').value.trim() || 'N/C',
+                thickness: document.getElementById('mThickness').value.trim(),
+                movement: document.getElementById('mMovement').value.trim() || 'Non précisé',
+                waterResistance: document.getElementById('mWater').value.trim() || 'N/C',
+                summary: document.getElementById('mSummary').value.trim(),
+                url: document.getElementById('mUrl').value.trim(),
+                image: document.getElementById('mImage').value.trim(),
+                isNew: true
+            };
+
+            watches.unshift(newWatch);
+            saveWatches();
+            populatePeriodSelector();
+            renderWatches();
+            e.target.reset();
+            closeModal();
+            showToast(`${newWatch.brand} ${newWatch.model} ajoutée !`);
+        }
+
+        // --- EXPORT JSON ---
+        function exportData() {
+            if (watches.length === 0) {
+                showToast('Aucune montre à exporter pour le moment.');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(watches, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `chronoradar-archive-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Archive JSON exportée !');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
